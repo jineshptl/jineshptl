@@ -1,4 +1,4 @@
-name: Live activity card
+name: Live profile cards
 
 on:
   schedule:
@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: activity-card
+  group: profile-cards
   cancel-in-progress: true
 
 jobs:
@@ -19,14 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Draw the card
+      - name: Draw the cards
         env:
           GH_TOKEN: ${{ github.token }}
           LOGIN: ${{ github.repository_owner }}
         run: |
           mkdir -p out
           cat > card.py <<'PY'
-          import json, os, urllib.request
+          import json, os, re, urllib.error, urllib.request
           from datetime import datetime, timezone
           from html import escape
           from zoneinfo import ZoneInfo
@@ -35,7 +35,7 @@ jobs:
           query = """query($login: String!) { user(login: $login) {
             contributionsCollection { contributionCalendar { totalContributions
               weeks { contributionDays { date contributionCount } } } }
-            repositories(first: 10, privacy: PUBLIC, isFork: false, ownerAffiliations: OWNER,
+            repositories(first: 100, privacy: PUBLIC, isFork: false, ownerAffiliations: OWNER,
               orderBy: {field: PUSHED_AT, direction: DESC}) {
               nodes { name pushedAt primaryLanguage { name } } } } }"""
           req = urllib.request.Request(
@@ -72,6 +72,12 @@ jobs:
               return f"{n} day{'' if n == 1 else 's'} ago"
 
           svg = []
+          def save(name, height):
+              with open(f"out/{name}.svg", "w") as f:
+                  f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 {height}" '
+                          'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">'
+                          f'<rect width="846" height="{height}" rx="16" fill="#0b1033"/>' + "".join(svg) + "</svg>")
+              svg.clear()
           def text(x, y, s, size, color, weight=400, anchor="start"):
               svg.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" '
                          f'font-weight="{weight}" text-anchor="{anchor}">{escape(str(s))}</text>')
@@ -106,21 +112,54 @@ jobs:
           stamp = now.astimezone(ZoneInfo("America/New_York")).strftime("%b %d, %Y, %I:%M %p")
           text(802, 342, f"Updated {stamp} ET", 14, SOFT, 400, "end")
 
-          with open("out/activity.svg", "w") as f:
-              f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 460" '
-                      'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">'
-                      '<rect width="846" height="460" rx="16" fill="#0b1033"/>' + "".join(svg) + "</svg>")
-          PY
-          python3 card.py
+          save("activity", 460)
 
-      - name: Publish to the output branch
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cd out
-          git init -q -b output
-          git add activity.svg
-          git -c user.name="github-actions[bot]" \
-              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -qm "Update activity card"
-          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+          # ---- Tech stack: look at the file names in every repo to see what it uses.
+          TOOLS = [("Terraform", r"\.tf$"),
+                   ("Ansible", r"(^|/)(ansible|playbooks)/|ansible\.cfg$"),
+                   ("Kubernetes", r"(^|/)(kubernetes|k8s|helm|charts)/"),
+                   ("AWS", r"(^|[^a-z])aws([^a-z]|$)"),
+                   ("Docker", r"(^|/)(dockerfile|(docker-)?compose[^/]*\.ya?ml)$"),
+                   ("GitHub Actions", r"^\.github/workflows/.+\.ya?ml$"),
+                   ("Prometheus + Grafana", r"(prometheus|grafana)[^/]*\.(ya?ml|j2|json)$"),
+                   ("Bash", r"\.sh$"),
+                   ("Python", r"\.(py|ipynb)$"),
+                   ("Java", r"\.java$"),
+                   ("Kotlin", r"\.kt$"),
+                   ("Go", r"\.go$"),
+                   ("JavaScript / TypeScript", r"\.(js|jsx|ts|tsx)$")]
+          SKIP = re.compile(r"(^|/)(node_modules|vendor|venv|\.venv|site-packages|dist|build)/")
+
+          def files(repo):
+              req = urllib.request.Request(
+                  f"https://api.github.com/repos/{login}/{repo}/git/trees/HEAD?recursive=1",
+                  headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"]})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      tree = json.load(r)["tree"]
+              except urllib.error.HTTPError as e:
+                  if e.code in (404, 409):  # empty repo
+                      return []
+                  raise
+              return [f["path"].lower() for f in tree if f["type"] == "blob" and not SKIP.search(f["path"])]
+
+          uses = {tool: [] for tool, _ in TOOLS}
+          scanned = [r["name"] for r in user["repositories"]["nodes"] if r["name"] != login]
+          for name in scanned:  # newest first
+              paths = files(name)
+              for tool, pattern in TOOLS:
+                  extra = [name.lower()] if tool == "AWS" and paths else []
+                  if any(re.search(pattern, p) for p in paths + extra):
+                      uses[tool].append(name)
+
+          rows = [(tool, names) for tool, names in uses.items() if names]
+          text(44, 48, f"Found in {len(scanned)} public repos", 18, WHITE, 700)
+          text(802, 48, f"Updated {stamp} ET", 14, SOFT, 400, "end")
+          for i, (tool, names) in enumerate(rows):
+              y = 92 + i * 36
+              svg.append(f'<rect x="44" y="{y - 24}" width="758" height="1" fill="#26316e"/>')
+              svg.append(f'<circle cx="50" cy="{y - 5}" r="5" fill="{GREEN}"/>')
+              text(68, y, tool, 16, WHITE, 600)
+              shown = []
+              for n in names[:3]:
+                  short = n if len(n)
