@@ -1,0 +1,126 @@
+name: Live activity card
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: activity-card
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Draw the card
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOGIN: ${{ github.repository_owner }}
+        run: |
+          mkdir -p out
+          cat > card.py <<'PY'
+          import json, os, urllib.request
+          from datetime import datetime, timezone
+          from html import escape
+          from zoneinfo import ZoneInfo
+
+          login = os.environ["LOGIN"]
+          query = """query($login: String!) { user(login: $login) {
+            contributionsCollection { contributionCalendar { totalContributions
+              weeks { contributionDays { date contributionCount } } } }
+            repositories(first: 10, privacy: PUBLIC, isFork: false, ownerAffiliations: OWNER,
+              orderBy: {field: PUSHED_AT, direction: DESC}) {
+              nodes { name pushedAt primaryLanguage { name } } } } }"""
+          req = urllib.request.Request(
+              "https://api.github.com/graphql",
+              data=json.dumps({"query": query, "variables": {"login": login}}).encode(),
+              headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"]})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              reply = json.load(r)
+          if reply.get("errors"):
+              raise SystemExit(reply["errors"])
+          user = reply["data"]["user"]
+          cal = user["contributionsCollection"]["contributionCalendar"]
+          weeks = [[d["contributionCount"] for d in w["contributionDays"]] for w in cal["weeks"]]
+          days = [n for w in weeks for n in w]
+
+          longest = run = 0
+          for n in days:
+              run = run + 1 if n else 0
+              longest = max(longest, run)
+          # A day with no work yet should not end the streak.
+          past = days if days[-1] else days[:-1]
+          current = 0
+          for n in reversed(past):
+              if not n:
+                  break
+              current += 1
+
+          now = datetime.now(timezone.utc)
+          def ago(stamp):
+              mins = int((now - datetime.fromisoformat(stamp.replace("Z", "+00:00"))).total_seconds() // 60)
+              if mins < 60: return f"{max(mins, 0)} min ago"
+              if mins < 1440: return f"{mins // 60} hr ago"
+              n = mins // 1440
+              return f"{n} day{'' if n == 1 else 's'} ago"
+
+          svg = []
+          def text(x, y, s, size, color, weight=400, anchor="start"):
+              svg.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" '
+                         f'font-weight="{weight}" text-anchor="{anchor}">{escape(str(s))}</text>')
+
+          WHITE, SOFT, GOLD, GREEN = "#ffffff", "#aeb9f5", "#ffd23f", "#7df0b2"
+          stats = [(f"{cal['totalContributions']:,}", "in the last year", WHITE),
+                   (sum(days[-7:]), "in the last 7 days", WHITE),
+                   (current, "day streak", GOLD),
+                   (longest, "longest streak", WHITE)]
+          for i, (n, label, color) in enumerate(stats):
+              text(44 + i * 200, 92, n, 46, color, 700)
+              text(44 + i * 200, 120, label, 15, SOFT)
+
+          totals = [sum(w) for w in weeks]
+          top, step = max(max(totals), 1), 758 / len(totals)
+          for i, n in enumerate(totals):
+              h = max(3, 110 * n / top)
+              color = GOLD if i == len(totals) - 1 else "#8fa2ff" if n else "#26316e"
+              svg.append(f'<rect x="{44 + i * step:.1f}" y="{270 - h:.1f}" width="{step - 4:.1f}" '
+                         f'height="{h:.1f}" rx="2" fill="{color}"/>')
+          text(44, 294, "Contributions per week", 14, SOFT)
+          text(802, 294, "This week", 14, GOLD, 400, "end")
+
+          text(44, 342, "Latest work", 18, WHITE, 700)
+          repos = [r for r in user["repositories"]["nodes"] if r["name"] != login][:3]
+          for i, r in enumerate(repos):
+              y = 374 + i * 30
+              svg.append(f'<circle cx="50" cy="{y - 5}" r="5" fill="{GREEN}"/>')
+              text(68, y, r["name"][:46], 16, WHITE, 600)
+              text(560, y, (r["primaryLanguage"] or {}).get("name", ""), 15, SOFT)
+              text(802, y, ago(r["pushedAt"]), 15, SOFT, 400, "end")
+          stamp = now.astimezone(ZoneInfo("America/New_York")).strftime("%b %d, %Y, %I:%M %p")
+          text(802, 342, f"Updated {stamp} ET", 14, SOFT, 400, "end")
+
+          with open("out/activity.svg", "w") as f:
+              f.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 460" '
+                      'font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">'
+                      '<rect width="846" height="460" rx="16" fill="#0b1033"/>' + "".join(svg) + "</svg>")
+          PY
+          python3 card.py
+
+      - name: Publish to the output branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          git init -q -b output
+          git add activity.svg
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Update activity card"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
