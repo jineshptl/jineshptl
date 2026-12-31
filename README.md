@@ -64,4 +64,41 @@ flowchart LR
 <a href="https://aws.amazon.com"><img src="https://skillicons.dev/icons?i=aws" width="36" alt="AWS" title="AWS" /></a>
 <a href="https://developer.hashicorp.com/terraform"><img src="https://skillicons.dev/icons?i=terraform" width="36" alt="Terraform" title="Terraform" /></a>
 <a href="https://www.redhat.com/en/ansible-collaborative"><img src="https://skillicons.dev/icons?i=ansible" width="36" alt="Ansible" title="Ansible" /></a>
-<a href="https://kubernetes.io">
+<a href="https://kubernetes.io"><img src="https://skillicons.dev/icons?i=kubernetes" width="36" alt="Kubernetes" title="Kubernetes" /></a>
+<a href="https://www.docker.com"><img src="https://skillicons.dev/icons?i=docker" width="36" alt="Docker" title="Docker" /></a>
+<a href="https://www.kernel.org"><img src="https://skillicons.dev/icons?i=linux" width="36" alt="Linux" title="Linux" /></a>
+<a href="https://ubuntu.com"><img src="https://skillicons.dev/icons?i=ubuntu" width="36" alt="Ubuntu" title="Ubuntu" /></a>
+<a href="https://www.redhat.com"><img src="https://skillicons.dev/icons?i=redhat" width="36" alt="Red Hat" title="Red Hat" /></a>
+<a href="https://github.com/features/actions"><img src="https://skillicons.dev/icons?i=githubactions" width="36" alt="GitHub Actions" title="GitHub Actions" /></a>
+<a href="https://www.jenkins.io"><img src="https://skillicons.dev/icons?i=jenkins" width="36" alt="Jenkins" title="Jenkins" /></a>
+<a href="https://prometheus.io"><img src="https://skillicons.dev/icons?i=prometheus" width="36" alt="Prometheus" title="Prometheus" /></a>
+<a href="https://grafana.com"><img src="https://skillicons.dev/icons?i=grafana" width="36" alt="Grafana" title="Grafana" /></a>
+<a href="https://www.python.org"><img src="https://skillicons.dev/icons?i=python" width="36" alt="Python" title="Python" /></a>
+<a href="https://www.gnu.org/software/bash/"><img src="https://skillicons.dev/icons?i=bash" width="36" alt="Bash" title="Bash" /></a>
+<a href="https://flask.palletsprojects.com"><img src="https://skillicons.dev/icons?i=flask" width="36" alt="Flask" title="Flask" /></a>
+<a href="https://www.postgresql.org"><img src="https://skillicons.dev/icons?i=postgres" width="36" alt="PostgreSQL" title="PostgreSQL" /></a>
+
+<br/><br/>
+
+<a href="https://github.com/jineshptl?tab=repositories">
+  <img src="https://raw.githubusercontent.com/jineshptl/jineshptl/output/stack.svg" width="100%" alt="Live tech stack for jineshptl: each tool and the latest projects that use it" />
+</a>
+
+</div>
+
+## GitHub Activity
+
+<div align="center">
+
+<a href="https://github.com/jineshptl/jineshptl/actions/workflows/activity.yml">
+  <img src="https://raw.githubusercontent.com/jineshptl/jineshptl/output/activity.svg" width="100%" alt="Live GitHub activity for jineshptl: contributions, streak and latest work" />
+</a>
+
+<br/><br/>
+
+MSCS, Georgia Tech (expected May 2027) · BS Computer Science, Framingham State · ServiceNow CSA
+
+**Work hard. Have fun. Make history.**
+
+</div>
+<!-- END OF FILE -->
