@@ -61,28 +61,7 @@ flowchart LR
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=aws,terraform,ansible,kubernetes,docker,linux,ubuntu,redhat,githubactions,jenkins,prometheus,grafana,python,bash,flask,postgres&perline=16" alt="AWS, Terraform, Ansible, Kubernetes, Docker, Linux, Ubuntu, Red Hat, GitHub Actions, Jenkins, Prometheus, Grafana, Python, Bash, Flask, PostgreSQL" />
-
-<br/><br/>
-
-<a href="https://github.com/jineshptl?tab=repositories">
-  <img src="https://raw.githubusercontent.com/jineshptl/jineshptl/output/stack.svg" width="100%" alt="Live tech stack for jineshptl: each tool and the latest projects that use it" />
-</a>
-
-</div>
-
-## GitHub Activity
-
-<div align="center">
-
-<a href="https://github.com/jineshptl/jineshptl/actions/workflows/activity.yml">
-  <img src="https://raw.githubusercontent.com/jineshptl/jineshptl/output/activity.svg" width="100%" alt="Live GitHub activity for jineshptl: contributions, streak and latest work" />
-</a>
-
-<br/><br/>
-
-MSCS, Georgia Tech (expected May 2027) · BS Computer Science, Framingham State · ServiceNow CSA
-
-**Work hard. Have fun. Make history.**
-
-</div>
+<a href="https://aws.amazon.com"><img src="https://skillicons.dev/icons?i=aws" width="36" alt="AWS" title="AWS" /></a>
+<a href="https://developer.hashicorp.com/terraform"><img src="https://skillicons.dev/icons?i=terraform" width="36" alt="Terraform" title="Terraform" /></a>
+<a href="https://www.redhat.com/en/ansible-collaborative"><img src="https://skillicons.dev/icons?i=ansible" width="36" alt="Ansible" title="Ansible" /></a>
+<a href="https://kubernetes.io">
