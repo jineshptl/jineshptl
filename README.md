@@ -85,9 +85,9 @@ flowchart LR
 
 <div align="center">
 
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=jineshptl&theme=github_dark" width="100%" alt="Contribution graph for jineshptl" />
-
-<img src="https://streak-stats.demolab.com/?user=jineshptl&hide_border=true&background=0D1117&stroke=00D9FF&ring=00D9FF&fire=FFD23F&currStreakLabel=00D9FF&sideLabels=C9D1D9&sideNums=FFFFFF&currStreakNum=FFFFFF&dates=8B949E" alt="Contribution streak for jineshptl" />
+<a href="https://github.com/jineshptl/jineshptl/actions/workflows/activity.yml">
+  <img src="https://raw.githubusercontent.com/jineshptl/jineshptl/output/activity.svg" width="100%" alt="Live GitHub activity for jineshptl: contributions, streak and latest work" />
+</a>
 
 </div>
 
