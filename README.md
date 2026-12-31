@@ -1,112 +1,102 @@
 <div align="center">
 
-<br/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1033,100:2338E8&height=220&section=header&text=Jinesh%20Patel&fontColor=FFFFFF&fontSize=64&fontAlignY=36&desc=Infrastructure%2C%20automated.&descSize=22&descAlignY=58" width="100%" alt="Jinesh Patel. Infrastructure, automated." />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=44&duration=2200&pause=100000&color=F5F5F7&center=true&vCenter=true&repeat=false&width=820&height=70&lines=Infrastructure%2C+automated." />
-  <img alt="Infrastructure, automated." src="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=44&duration=2200&pause=100000&color=1D1D1F&center=true&vCenter=true&repeat=false&width=820&height=70&lines=Infrastructure%2C+automated." />
-</picture>
+<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&size=22&duration=3000&pause=1000&color=00D9FF&center=true&vCenter=true&width=600&lines=Infrastructure+%26+DevOps+Engineer;Terraform+%2B+Ansible+Automation;Kubernetes+on+AWS;DevSecOps+Pipelines" alt="Infrastructure and DevOps Engineer" />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Inter&weight=400&size=20&duration=1&pause=100000&color=A1A1A6&center=true&vCenter=true&repeat=false&width=820&height=36&lines=From+bare+servers+to+cloud+and+Kubernetes%2C+entirely+as+code." />
-  <img alt="From bare servers to cloud and Kubernetes, entirely as code." src="https://readme-typing-svg.demolab.com?font=Inter&weight=400&size=20&duration=1&pause=100000&color=6E6E73&center=true&vCenter=true&repeat=false&width=820&height=36&lines=From+bare+servers+to+cloud+and+Kubernetes%2C+entirely+as+code." />
-</picture>
-
-**Jinesh Patel** · Infrastructure Engineer II at Dell · MSCS, Georgia Tech
-
-[Resume ›](https://jineshptl.github.io/Resume/) &nbsp;&nbsp;&nbsp; [LinkedIn ›](https://www.linkedin.com/in/jineshptl/) &nbsp;&nbsp;&nbsp; [Email ›](mailto:Pateljinesh180@gmail.com)
-
-<br/>
+[![Resume](https://img.shields.io/badge/Resume-2338E8?style=for-the-badge)](https://jineshptl.github.io/Resume/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/jineshptl/)
+[![Email](https://img.shields.io/badge/Email-0B1033?style=for-the-badge)](mailto:Pateljinesh180@gmail.com)
 
 </div>
 
-<table align="center">
-  <tr>
-    <td align="center" width="260" valign="top">
-      <br/>
-      <h3>Automate.</h3>
-      Terraform and Ansible build every server. Nothing is clicked by hand.
-      <br/><br/>
-    </td>
-    <td align="center" width="260" valign="top">
-      <br/>
-      <h3>Ship.</h3>
-      Every change passes CI, required checks and a secret scan before it merges.
-      <br/><br/>
-    </td>
-    <td align="center" width="260" valign="top">
-      <br/>
-      <h3>Observe.</h3>
-      Prometheus and Grafana watch it. Failure drills and runbooks prove it recovers.
-      <br/><br/>
-    </td>
-  </tr>
-</table>
+---
 
-<br/>
+## 👋 About Me
+
+I'm an Engineer II at Dell Technologies and an MSCS candidate at Georgia Tech. I build servers, clusters and pipelines as code, then break them on purpose to prove they recover.
+
+```python
+class JineshPatel:
+    role      = "Engineer II @ Dell Technologies"
+    education = "MSCS @ Georgia Tech (expected May 2027)"
+    location  = "Greater Boston"
+
+    building  = ["AWS + Kubernetes Lab", "Security Platform"]
+    next_up   = "Stock Signal, a Python data pipeline on AWS"
+    learning  = "Certified Kubernetes Administrator (CKA)"
+
+    def daily_routine(self):
+        return "Automate -> Ship -> Observe -> Repeat"
+```
+
+---
+
+## ⚙️ How I Ship
+
+```mermaid
+flowchart LR
+    PR["Pull request"] --> CI{"Test + scan"}
+    CI -- fail --> X["Merge blocked"]
+    CI -- pass --> M["main"]
+    M --> CD["ArgoCD"]
+    CD --> K["Kubernetes on AWS"]
+    TF["Terraform"] --> AN["Ansible"]
+    AN --> K
+    classDef blue fill:#2338E8,stroke:#8FA2FF,color:#FFFFFF
+    classDef gold fill:#FFD23F,stroke:#DBA400,color:#0B1033
+    classDef red fill:#C93A1E,stroke:#FF8A70,color:#FFFFFF
+    class PR,M,CD,K,TF,AN blue
+    class CI gold
+    class X red
+```
+
+---
+
+## 📌 Featured Projects
+
+| Project | What it does | Built with |
+|:--|:--|:--|
+| 🔐 **[Security Platform](https://github.com/jineshptl/security-platform)** | One shared scanner for my repos, on pull requests and nightly | Syft, Grype, Betterleaks |
+| ☁️ **[AWS + Kubernetes Lab](https://github.com/jineshptl/aws-infrastructure-migration)** | A cluster on AWS built as code, with failure drills and runbooks | Terraform, Ansible, Cilium, ArgoCD |
+| 🐧 **[Linux Automation Lab](https://github.com/jineshptl/linux-infrastructure-automation-lab)** | Ubuntu servers configured, hardened and monitored | Ansible, Prometheus, Grafana |
+| 🐍 **[Python Demo App](https://github.com/jineshptl/python-demo-app)** | A small app that merges only if tests and scans pass | Flask, Docker, GitHub Actions |
+| 🫁 **[BreathPrint](https://github.com/jineshptl/BreathprintApp)** | Android app that records and analyzes breathing | Kotlin, Jetpack Compose |
+
+---
+
+## 🧰 Tech Stack
+
+**Cloud and automation**
+
+<img src="https://skillicons.dev/icons?i=aws,terraform,ansible,kubernetes,docker" alt="AWS, Terraform, Ansible, Kubernetes, Docker" />
+
+**Systems, CI/CD and monitoring**
+
+<img src="https://skillicons.dev/icons?i=linux,ubuntu,redhat,githubactions,jenkins,prometheus,grafana" alt="Linux, Ubuntu, Red Hat, GitHub Actions, Jenkins, Prometheus, Grafana" />
+
+**Code and data**
+
+<img src="https://skillicons.dev/icons?i=python,bash,flask,postgres" alt="Python, Bash, Flask, PostgreSQL" />
+
+---
+
+## 📊 GitHub Activity
 
 <div align="center">
 
-## The Infrastructure Series
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=jineshptl&theme=github_dark" width="100%" alt="Contribution graph for jineshptl" />
 
-One lab, rebuilt step by step.
+<img src="https://streak-stats.demolab.com/?user=jineshptl&hide_border=true&background=0D1117&stroke=00D9FF&ring=00D9FF&fire=FFD23F&currStreakLabel=00D9FF&sideLabels=C9D1D9&sideNums=FFFFFF&currStreakNum=FFFFFF&dates=8B949E" alt="Contribution streak for jineshptl" />
 
 </div>
 
-<table align="center">
-  <tr>
-    <td width="260" valign="top">
-      <sub>01 · ON-PREM</sub>
-      <h3>Linux Automation Lab</h3>
-      Ubuntu servers configured and hardened with Ansible, monitored with Prometheus and Grafana.
-      <br/><br/>
-      <a href="https://github.com/jineshptl/linux-infrastructure-automation-lab">Explore ›</a>
-      <br/><br/>
-    </td>
-    <td width="260" valign="top">
-      <sub>02 · CLOUD</sub>
-      <h3>AWS Migration</h3>
-      The same lab on AWS. Terraform modules, dynamic inventory, a Kubernetes cluster and five required CI checks.
-      <br/><br/>
-      <a href="https://github.com/jineshptl/aws-infrastructure-migration">Explore ›</a>
-      <br/><br/>
-    </td>
-    <td width="260" valign="top">
-      <sub>03 · NEXT</sub>
-      <h3>Stock Signal</h3>
-      A Python data pipeline with tests and CI, then containerized and scheduled on AWS.
-      <br/><br/>
-      <i>Coming soon</i>
-      <br/><br/>
-    </td>
-  </tr>
-</table>
-
-<br/>
+---
 
 <div align="center">
 
-## Also built
+🎓 MSCS, Georgia Tech (expected May 2027) · BS Computer Science, Framingham State · ServiceNow Certified System Administrator
 
-[FHIR‑RAG Clinical AI](https://github.com/jineshptl/FHIR-RAG-Clinical-AI-Integration) &nbsp;·&nbsp;
-[RAG Chat Assistant](https://github.com/jineshptl/RAG_LIKE_AMAZONai) &nbsp;·&nbsp;
-[Predictive Analytics App](https://github.com/jineshptl/GA-Tech---Team155---Predictive---Analytics---Flask---App) &nbsp;·&nbsp;
-[Sleep Pattern Dashboard](https://github.com/jineshptl/GA-Tech-Dockerized--Sleep-Pattern--Analysis--Dashboard)
-
-<br/>
-
-## Tools
-
-<img src="https://skillicons.dev/icons?i=aws,terraform,ansible,kubernetes,docker,githubactions,prometheus,grafana,linux,python&perline=10" />
-
-<br/><br/>
-
-<sub>MS Computer Science, Georgia Tech &nbsp;·&nbsp; BS Computer Science, Framingham State &nbsp;·&nbsp; ServiceNow Certified System Administrator</sub>
-
-<br/>
-
-<sub><i>Work hard. Have fun. Make history.</i></sub>
-
-<br/><br/>
+**Work hard. Have fun. Make history.**
 
 </div>
