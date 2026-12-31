@@ -12,9 +12,10 @@
 
 ## About Me
 
-Engineer II at Dell Technologies. MSCS candidate at Georgia Tech.
-I build **idempotent** infrastructure, keep the **blast radius** small, and inject failures to prove it recovers.
+Infrastructure engineer at **Dell Technologies** and MSCS student at **Georgia Tech**.
+I automate infrastructure with Terraform, Ansible and Kubernetes, then break it on purpose to prove it recovers.
 
+**Currently:** studying for the Certified Kubernetes Administrator (CKA) exam
 ```python
 class JineshPatel:
     role     = "Engineer II @ Dell Technologies"
