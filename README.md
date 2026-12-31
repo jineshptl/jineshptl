@@ -12,7 +12,7 @@
 
 ---
 
-## 👋 About Me
+## About Me
 
 I'm an Engineer II at Dell Technologies and an MSCS candidate at Georgia Tech. I build servers, clusters and pipelines as code, then break them on purpose to prove they recover.
 
@@ -32,7 +32,7 @@ class JineshPatel:
 
 ---
 
-## ⚙️ How I Ship
+## How I Ship
 
 ```mermaid
 flowchart LR
@@ -53,19 +53,19 @@ flowchart LR
 
 ---
 
-## 📌 Featured Projects
+## Featured Projects
 
 | Project | What it does | Built with |
 |:--|:--|:--|
-| 🔐 **[Security Platform](https://github.com/jineshptl/security-platform)** | One shared scanner for my repos, on pull requests and nightly | Syft, Grype, Betterleaks |
-| ☁️ **[AWS + Kubernetes Lab](https://github.com/jineshptl/aws-infrastructure-migration)** | A cluster on AWS built as code, with failure drills and runbooks | Terraform, Ansible, Cilium, ArgoCD |
-| 🐧 **[Linux Automation Lab](https://github.com/jineshptl/linux-infrastructure-automation-lab)** | Ubuntu servers configured, hardened and monitored | Ansible, Prometheus, Grafana |
-| 🐍 **[Python Demo App](https://github.com/jineshptl/python-demo-app)** | A small app that merges only if tests and scans pass | Flask, Docker, GitHub Actions |
-| 🫁 **[BreathPrint](https://github.com/jineshptl/BreathprintApp)** | Android app that records and analyzes breathing | Kotlin, Jetpack Compose |
+| **[Security Platform](https://github.com/jineshptl/security-platform)** | One shared scanner for my repos, on pull requests and nightly | Syft, Grype, Betterleaks |
+| **[AWS + Kubernetes Lab](https://github.com/jineshptl/aws-infrastructure-migration)** | A cluster on AWS built as code, with failure drills and runbooks | Terraform, Ansible, Cilium, ArgoCD |
+| **[Linux Automation Lab](https://github.com/jineshptl/linux-infrastructure-automation-lab)** | Ubuntu servers configured, hardened and monitored | Ansible, Prometheus, Grafana |
+| **[Python Demo App](https://github.com/jineshptl/python-demo-app)** | A small app that merges only if tests and scans pass | Flask, Docker, GitHub Actions |
+| **[BreathPrint](https://github.com/jineshptl/BreathprintApp)** | Android app that records and analyzes breathing | Kotlin, Jetpack Compose |
 
 ---
 
-## 🧰 Tech Stack
+## Tech Stack
 
 **Cloud and automation**
 
@@ -81,7 +81,7 @@ flowchart LR
 
 ---
 
-## 📊 GitHub Activity
+## GitHub Activity
 
 <div align="center">
 
@@ -95,7 +95,7 @@ flowchart LR
 
 <div align="center">
 
-🎓 MSCS, Georgia Tech (expected May 2027) · BS Computer Science, Framingham State · ServiceNow Certified System Administrator
+MSCS, Georgia Tech (expected May 2027) · BS Computer Science, Framingham State · ServiceNow Certified System Administrator
 
 **Work hard. Have fun. Make history.**
 
