@@ -88,8 +88,8 @@ jobs:
                    (current, "day streak", GOLD),
                    (longest, "longest streak", WHITE)]
           for i, (n, label, color) in enumerate(stats):
-              text(44 + i * 200, 92, n, 46, color, 700)
-              text(44 + i * 200, 120, label, 15, SOFT)
+              text(44 + i * 200, 100, n, 46, color, 700)
+              text(44 + i * 200, 128, label, 15, SOFT)
 
           totals = [sum(w) for w in weeks]
           top, step = max(max(totals), 1), 758 / len(totals)
@@ -110,7 +110,8 @@ jobs:
               text(560, y, (r["primaryLanguage"] or {}).get("name", ""), 15, SOFT)
               text(802, y, ago(r["pushedAt"]), 15, SOFT, 400, "end")
           stamp = now.astimezone(ZoneInfo("America/New_York")).strftime("%b %d, %Y, %I:%M %p")
-          text(802, 342, f"Updated {stamp} ET", 14, SOFT, 400, "end")
+          text(44, 36, "Contributions", 18, WHITE, 700)
+          text(802, 36, f"Updated {stamp} ET", 14, SOFT, 400, "end")
 
           save("activity", 460)
 
