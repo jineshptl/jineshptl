@@ -162,4 +162,26 @@ jobs:
               text(68, y, tool, 16, WHITE, 600)
               shown = []
               for n in names[:3]:
-                  short = n if len(n)
+                  short = n if len(n) <= 36 else n[:35].rstrip("-") + "\u2026"
+                  if len(" \u00b7 ".join(shown + [short])) > 66:
+                      break
+                  shown.append(short)
+              text(264, y, " \u00b7 ".join(shown), 14, SOFT)
+              text(802, y, f"{len(names)} repo{'' if len(names) == 1 else 's'}", 14, GOLD, 600, "end")
+          save("stack", 92 + len(rows) * 36)
+          PY
+          python3 card.py
+
+      - name: Publish to the output branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          git init -q -b output
+          git add activity.svg stack.svg
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Update profile cards"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+
+# END OF FILE
